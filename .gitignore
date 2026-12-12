@@ -1,6 +1,6 @@
 bin/
 obj/
-tests/**/bin/
-tests/**/obj/
-.data-src/
+tests/
+build.ps1
 .dev/
+.data-src/
