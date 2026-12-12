@@ -1,0 +1,61 @@
+name: Refresh download count
+
+# Dalamud only displays repo.json's DownloadCount; GitHub is the one that counts. This reads
+# the real per-asset download_count from the releases API and writes the total back into
+# repo.json, so the number in /xlplugins stays current without publishing a new version.
+on:
+  schedule:
+    # Daily. Off the hour because GitHub's scheduler queues everything at :00.
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-count
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Read total downloads from the releases API
+        id: count
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # --paginate runs the filter per page, so emit one number per asset and sum here
+          # instead of inside jq; otherwise the result is one partial total per page.
+          total=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate \
+            --jq '. | .[].assets[].download_count' | awk '{ sum += $1 } END { print sum + 0 }')
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+          echo "Total downloads across all releases: $total"
+
+      - name: Write it into repo.json
+        shell: bash
+        env:
+          TOTAL: ${{ steps.count.outputs.total }}
+        run: |
+          jq --argjson total "$TOTAL" '.[0].DownloadCount = $total' repo.json > repo.json.tmp
+          mv repo.json.tmp repo.json
+          jq -r '.[0] | "\(.Name): \(.DownloadCount) downloads"' repo.json
+
+      - name: Commit when the number moved
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain repo.json)" ]; then
+            echo "DownloadCount unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add repo.json
+          git commit -m "Refresh download count"
+          git push origin HEAD:main
