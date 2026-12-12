@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>RyutsuPlugin</AssemblyName>
+    <RootNamespace>Ryutsu</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- Keep the plugin folder light: only ECommons is shipped, the rest of the
+         dependency graph is already loaded by Dalamud at runtime. -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <!--
+    Plugin metadata. DalamudPackager turns these into RyutsuPlugin.json and, on Release,
+    into latest.zip for the repository entry in ../repo.json.
+  -->
+  <PropertyGroup>
+    <Author>Juke</Author>
+    <Name>Ryutsu</Name>
+    <Punchline>Paste a shopping list, see the cheapest world per item, then travel to that market board.</Punchline>
+    <Description>Ryutsu plans a marketboard shopping trip. Paste your list, and it resolves every item from your game data, compares Universalis prices across the worlds your character can actually reach, and groups the cheapest listings into a per-world route. Each route stop has a one-click Lifestream travel that changes world and opens that world's market board. The Exchange tab ranks tomestone, scrip and cosmic rewards by gil value. Commands: /ryutsu, /ryu.</Description>
+    <Changelog>0.1.0.0: first alpha. Shopping list router with reachable-world price comparison, per-world route, Lifestream market board travel, price list popup, saved lists, and the exchange calculators.</Changelog>
+    <RepoUrl>https://github.com/Jukehere/Ryutsu-Plugin</RepoUrl>
+    <ApplicableVersion>any</ApplicableVersion>
+    <Tags>marketboard;universalis;shopping;route;travel</Tags>
+    <CategoryTags>utility</CategoryTags>
+    <DalamudApiLevel>15</DalamudApiLevel>
+    <LoadRequiredState>0</LoadRequiredState>
+    <LoadSync>false</LoadSync>
+    <CanUnloadAsync>false</CanUnloadAsync>
+    <LoadPriority>0</LoadPriority>
+    <AcceptsFeedback>true</AcceptsFeedback>
+    <IconUrl>https://raw.githubusercontent.com/Jukehere/Ryutsu-Plugin/main/icon.png</IconUrl>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- ECommons ships next to the plugin, so it is referenced from a local build. -->
+    <ECommonsLibPath Condition="'$(ECommonsLibPath)' == ''">$(MSBuildProjectDirectory)\..\FFXIV-AutoPVPSeriesGrind\ECommons\ECommons\bin\Release\ECommons.dll</ECommonsLibPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ECommons">
+      <HintPath>$(ECommonsLibPath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!--
+    ECommons' own dependency graph is already present in the game process (Dalamud ships it),
+    so do not bloat the plugin folder with TerraFX.Interop.Windows and friends.
+  -->
+  <ItemGroup>
+    <Reference Include="BCnEncoder" Private="false" />
+    <Reference Include="CommunityToolkit.HighPerformance" Private="false" />
+    <Reference Include="HexaGen.Runtime" Private="false" />
+    <Reference Include="TerraFX.Interop.Windows" Private="false" />
+    <Reference Include="Dalamud.Common" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The logic test harness links the pure core files itself. -->
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+  </ItemGroup>
+</Project>
