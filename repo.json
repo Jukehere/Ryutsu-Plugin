@@ -1,35 +1,35 @@
 [
-    {
-        "Author":  "Juke",
-        "Name":  "Ryutsu",
-        "Punchline":  "Paste a shopping list, see the cheapest world per item, then travel to that market board.",
-        "Description":  "Ryutsu plans a marketboard shopping trip. Paste your list, and it resolves every item from your game data, compares Universalis prices across the worlds your character can actually reach, and groups the cheapest listings into a per-world route. Each route stop has a one-click Lifestream travel that changes world and opens that world's market board. The Exchange tab ranks tomestone, scrip and cosmic rewards by gil value. Commands: /ryutsu, /ryu.",
-        "Changelog":  "0.1.0.0: first alpha. Shopping list router with reachable-world price comparison, per-world route, Lifestream market board travel, price list popup, saved lists, and the exchange calculators.",
-        "InternalName":  "RyutsuPlugin",
-        "AssemblyVersion":  "0.1.0.0",
-        "RepoUrl":  "https://github.com/Jukehere/Ryutsu-Plugin",
-        "ApplicableVersion":  "any",
-        "Tags":  [
-                     "marketboard",
-                     "universalis",
-                     "shopping",
-                     "route",
-                     "travel"
-                 ],
-        "CategoryTags":  [
-                             "utility"
-                         ],
-        "DalamudApiLevel":  15,
-        "LoadRequiredState":  0,
-        "LoadSync":  false,
-        "CanUnloadAsync":  false,
-        "LoadPriority":  0,
-        "IsHide":  false,
-        "IsTestingExclusive":  false,
-        "DownloadLink":  "https://github.com/Jukehere/Ryutsu-Plugin/releases/download/v0.1.0.0/latest.zip",
-        "LastUpdate":  1797076941,
-        "DownloadCount":  0,
-        "IconUrl":  "https://raw.githubusercontent.com/Jukehere/Ryutsu-Plugin/main/icon.png",
-        "AcceptsFeedback":  true
-    }
+  {
+    "Author": "Juke",
+    "Name": "Ryutsu",
+    "Punchline": "Paste a shopping list, see the cheapest world per item, then travel to that market board.",
+    "Description": "Ryutsu plans a marketboard shopping trip. Paste your list, and it resolves every item from your game data, compares Universalis prices across the worlds your character can actually reach, and groups the cheapest listings into a per-world route. Each route stop has a one-click Lifestream travel that changes world and opens that world's market board. The Exchange tab ranks tomestone, scrip and cosmic rewards by gil value. Commands: /ryutsu, /ryu.",
+    "Changelog": "0.1.0.0: first alpha. Shopping list router with reachable-world price comparison, per-world route, Lifestream market board travel, price list popup, saved lists, and the exchange calculators.",
+    "InternalName": "RyutsuPlugin",
+    "AssemblyVersion": "0.1.0.0",
+    "RepoUrl": "https://github.com/Jukehere/Ryutsu-Plugin",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "marketboard",
+      "universalis",
+      "shopping",
+      "route",
+      "travel"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLink": "https://github.com/Jukehere/Ryutsu-Plugin/releases/download/v0.1.0.0/latest.zip",
+    "LastUpdate": 1797076941,
+    "DownloadCount": 2,
+    "IconUrl": "https://raw.githubusercontent.com/Jukehere/Ryutsu-Plugin/main/icon.png",
+    "AcceptsFeedback": true
+  }
 ]
